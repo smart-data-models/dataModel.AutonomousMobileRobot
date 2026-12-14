@@ -58,14 +58,14 @@ StateMessage:
       x-ngsi:
         type: Property
     commandTime:
-      description: Sent time to the robot
+      description: The time when the return message was sent.
       format: date-time
       type: string
       x-ngsi:
-        type: Property
+        type: Relationship
     destination:
       additionalProperties: false
-      description: 'Current destination of the robot. Basically, it is the same as one of the waypoints'
+      description: Current destination of the robot. Basically, it is the same as one of the waypoints
       maxProperties: 3
       properties:
         geographicPoint:
@@ -176,7 +176,7 @@ StateMessage:
             type: Property
         point3D:
           additionalProperties: true
-          description: 'Point in 3D as a three simple coordinates x, y and z'
+          description: Point in 3D as a three simple coordinates x, y and z
           properties:
             x:
               default: 0.0
@@ -214,7 +214,7 @@ StateMessage:
       x-ngsi:
         type: Property
     mode:
-      description: 'Enum:''error, navi, standby''. Navigational status of the robot'
+      description: Enum:'error, navi, standby'. Navigational status of the robot
       enum:
         - error
         - navi
@@ -335,7 +335,7 @@ StateMessage:
             type: Property
         point3D:
           additionalProperties: true
-          description: 'Point in 3D as a three simple coordinates x, y and z'
+          description: Point in 3D as a three simple coordinates x, y and z
           properties:
             x:
               default: 0.0
@@ -383,9 +383,9 @@ StateMessage:
     - pose
     - type
   type: object
-  x-derived-from: ""
-  x-disclaimer: 'Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2022 Contributors to Smart Data Models Program'
+  x-derived-from: ''
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.AutonomousMobileRobot/blob/master/StateMessage/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.AutonomousMobileRobot/StateMessage/schema.json
-  x-model-tags: ""
+  x-model-tags: ''
   x-version: 0.0.1
