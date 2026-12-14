@@ -7,7 +7,7 @@ Version: 0.0.2
 Stop Command Return Message
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.AutonomousMobileRobot/StopCommandReturnMessage/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.AutonomousMobileRobot/StopCommandReturnMessage/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.AutonomousMobileRobot/blob/master/StopCommandReturnMessage/doc/spec.md)
 

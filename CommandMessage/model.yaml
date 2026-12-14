@@ -132,7 +132,7 @@ CommandMessage:
               type: Property
           point3D:
             additionalProperties: true
-            description: 'Point in 3D as a three simple coordinates x, y and z'
+            description: Point in 3D as a three simple coordinates x, y and z
             properties:
               x:
                 default: 0.0
@@ -160,7 +160,7 @@ CommandMessage:
             x-ngsi:
               type: Property
           speed:
-            description: 'Robot speed between coordinates of waypoints[m/s]'
+            description: Robot speed between coordinates of waypoints[m/s]
             type: number
             x-ngsi:
               type: Property
@@ -175,9 +175,9 @@ CommandMessage:
     - command
     - waypoints
   type: object
-  x-derived-from: ""
-  x-disclaimer: 'Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2022 Contributors to Smart Data Models Program'
+  x-derived-from: ''
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.AutonomousMobileRobot/blob/master/CommandMessage/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/datamodel.AutonomousMobileRobot/CommandMessage/schema.json
-  x-model-tags: ""
+  x-model-tags: ''
   x-version: 0.0.1

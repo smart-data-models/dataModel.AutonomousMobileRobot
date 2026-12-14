@@ -1,52 +1,195 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    StateMessage: 
-      $ref: "https://smart-data-models.github.io/dataModel.AutonomousMobileRobot/StateMessage/model.yaml#/StateMessage"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.AutonomousMobileRobot/StateMessage/swagger.yaml
 info:
-  description:  |
-    State message
   title: StateMessage
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - StateMessage
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.AutonomousMobileRobot/StateMessage/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.AutonomousMobileRobot/StateMessage/examples/example-normalized.jsonld"
+  description: State message
+  version: 0.0.1
+externalDocs:
+  description: StateMessage data model
+  url: https://github.com/smart-data-models/dataModel.AutonomousMobileRobot/tree/master/StateMessage
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getStateMessageEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - StateMessage
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/StateMessage'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.AutonomousMobileRobot/StateMessage/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Robot:Mega_rover:01
+                    type: StateMessage
+                    commandTime: '2019-06-07T08:39:40.064+09:00'
+                    mode: navi
+                    errors: []
+                    pose:
+                      point2D:
+                        x: 3.402
+                        y: 1.015
+                      orientation2D:
+                        theta: 0.0
+                    destination:
+                      point2D:
+                        x: 3.411
+                        y: 2.81
+                      orientation2D:
+                        theta: 0.0
+                      mapId: 2345:ae43
+                    accuracy:
+                      covariance:
+                      - 0.1
+                      - 0.0
+                      - 0.0
+                      - 0.0
+                      - 0.0
+                      - 0.0
+                      - 0.0
+                      - 0.1
+                      - 0.0
+                      - 0.0
+                      - 0.0
+                      - 0.0
+                      - 0.0
+                      - 0.0
+                      - 1.7976931348623157e+308
+                      - 0.0
+                      - 0.0
+                      - 0.0
+                      - 0.0
+                      - 0.0
+                      - 0.0
+                      - 1.7976931348623157e+308
+                      - 0.0
+                      - 0.0
+                      - 0.0
+                      - 0.0
+                      - 0.0
+                      - 0.0
+                      - 1.7976931348623157e+308
+                      - 0.0
+                      - 0.0
+                      - 0.0
+                      - 0.0
+                      - 0.0
+                      - 0.0
+                      - 0.05
+                    battery:
+                      remainingPercentage: 75.4
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.AutonomousMobileRobot/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.AutonomousMobileRobot/StateMessage/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Robot:Mega_rover:01
+                    type: StateMessage
+                    commandTime:
+                      type: Property
+                      value:
+                        '@type': Date-Time
+                        '@value': '2019-06-07T08:39:40.064+09:00'
+                    mode:
+                      type: Property
+                      value: navi
+                    errors:
+                      type: Property
+                      value: []
+                    pose:
+                      type: Property
+                      value:
+                        point2D:
+                          x: 3.402
+                          y: 1.015
+                        orientation2D:
+                          theta: 0.0
+                    destination:
+                      type: Property
+                      value:
+                        point2D:
+                          x: 3.411
+                          y: 2.81
+                        orientation2D:
+                          theta: 0.0
+                        mapId: 2345:ae43
+                    accuracy:
+                      type: Property
+                      value:
+                        covariance:
+                        - 0.1
+                        - 0.0
+                        - 0.0
+                        - 0.0
+                        - 0.0
+                        - 0.0
+                        - 0.0
+                        - 0.1
+                        - 0.0
+                        - 0.0
+                        - 0.0
+                        - 0.0
+                        - 0.0
+                        - 0.0
+                        - 1.7976931348623157e+308
+                        - 0.0
+                        - 0.0
+                        - 0.0
+                        - 0.0
+                        - 0.0
+                        - 0.0
+                        - 1.7976931348623157e+308
+                        - 0.0
+                        - 0.0
+                        - 0.0
+                        - 0.0
+                        - 0.0
+                        - 0.0
+                        - 1.7976931348623157e+308
+                        - 0.0
+                        - 0.0
+                        - 0.0
+                        - 0.0
+                        - 0.0
+                        - 0.0
+                        - 0.05
+                    battery:
+                      type: Property
+                      value:
+                        remainingPercentage: 75.4
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.AutonomousMobileRobot/master/context.jsonld
+components:
+  schemas:
+    StateMessage:
+      $ref: https://smart-data-models.github.io/dataModel.AutonomousMobileRobot/StateMessage/model.yaml#/StateMessage

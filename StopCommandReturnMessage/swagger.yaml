@@ -1,52 +1,91 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    StopCommandReturnMessage: 
-      $ref: "https://smart-data-models.github.io/dataModel.AutonomousMobileRobot/StopCommandReturnMessage/model.yaml#/StopCommandReturnMessage"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.AutonomousMobileRobot/StopCommandReturnMessage/swagger.yaml
 info:
-  description:  |
-    Stop Command Return Message
   title: StopCommandReturnMessage
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - StopCommandReturnMessage
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.AutonomousMobileRobot/StopCommandReturnMessage/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.AutonomousMobileRobot/StopCommandReturnMessage/examples/example-normalized.jsonld"
+  description: Stop Command Return Message
+  version: 0.0.2
+externalDocs:
+  description: StopCommandReturnMessage data model
+  url: https://github.com/smart-data-models/dataModel.AutonomousMobileRobot/tree/master/StopCommandReturnMessage
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getStopCommandReturnMessageEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - StopCommandReturnMessage
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/StopCommandReturnMessage'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.AutonomousMobileRobot/StopCommandReturnMessage/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Robot:Mega_rover:01
+                    type: StopCommandReturnMessage
+                    commandTime: '2019-06-07T08:39:42.921+09:00'
+                    receivedTime: '2019-06-07T08:39:40.064+09:00'
+                    receivedStopCommand: stop
+                    resultsOfStopCommand: ack
+                    errors: []
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.AutonomousMobileRobot/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.AutonomousMobileRobot/StopCommandReturnMessage/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Robot:Mega_rover:01
+                    type: StopCommandReturnMessage
+                    commandTime:
+                      type: Property
+                      value:
+                        '@type': Date-Time
+                        '@value': '2019-06-07T08:39:42.921+09:00'
+                    receivedTime:
+                      type: Property
+                      value:
+                        '@type': Date-Time
+                        '@value': '2019-06-07T08:39:40.064+09:00'
+                    receivedStopCommand:
+                      type: Property
+                      value: stop
+                    resultsOfStopCommand:
+                      type: Property
+                      value: ack
+                    errors:
+                      type: Property
+                      value: []
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.AutonomousMobileRobot/master/context.jsonld
+components:
+  schemas:
+    StopCommandReturnMessage:
+      $ref: https://smart-data-models.github.io/dataModel.AutonomousMobileRobot/StopCommandReturnMessage/model.yaml#/StopCommandReturnMessage

@@ -1,52 +1,119 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    CommandReturnMessage: 
-      $ref: "https://smart-data-models.github.io/dataModel.AutonomousMobileRobot/CommandReturnMessage/model.yaml#/CommandReturnMessage"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.AutonomousMobileRobot/CommandReturnMessage/swagger.yaml
 info:
-  description:  |
-    Command return message
   title: CommandReturnMessage
-  version: "0.1.0"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - CommandReturnMessage
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.AutonomousMobileRobot/CommandReturnMessage/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.AutonomousMobileRobot/CommandReturnMessage/examples/example-normalized.jsonld"
+  description: Command return message
+  version: 0.1.0
+externalDocs:
+  description: CommandReturnMessage data model
+  url: https://github.com/smart-data-models/dataModel.AutonomousMobileRobot/tree/master/CommandReturnMessage
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getCommandReturnMessageEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - CommandReturnMessage
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/CommandReturnMessage'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.AutonomousMobileRobot/CommandReturnMessage/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Robot:Mega_rover:01
+                    type: CommandReturnMessage
+                    commandTime: '2019-06-07T08:39:42.921+09:00'
+                    receivedTime: '2019-06-07T08:39:40.064+09:00'
+                    receivedCommand: navi
+                    receivedWaypoints:
+                    - point2D:
+                        x: 0.503
+                        y: 0.0
+                    - point2D:
+                        x: 3.411
+                        y: 0.0
+                    - point2D:
+                        x: 3.411
+                        y: 2.81
+                      orientation2D:
+                        theta: 0.0
+                    result: ack
+                    errors:
+                    - ''
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.AutonomousMobileRobot/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.AutonomousMobileRobot/CommandReturnMessage/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Robot:Mega_rover:01
+                    type: CommandReturnMessage
+                    commandTime:
+                      type: Property
+                      value:
+                        '@type': Date-Time
+                        '@value': '2019-06-07T08:39:42.921+09:00'
+                    receivedTime:
+                      type: Property
+                      value:
+                        '@type': Date-Time
+                        '@value': '2019-06-07T08:39:40.064+09:00'
+                    receivedCommand:
+                      type: Property
+                      value: navi
+                    receivedWaypoints:
+                      type: Property
+                      value:
+                      - point2D:
+                          x: 0.503
+                          y: 0.0
+                      - point2D:
+                          x: 3.411
+                          y: 0.0
+                      - point2D:
+                          x: 3.411
+                          y: 2.81
+                        orientation2D:
+                          theta: 0.0
+                    result:
+                      type: Property
+                      value: ack
+                    errors:
+                      type: Property
+                      value:
+                      - ''
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.AutonomousMobileRobot/master/context.jsonld
+components:
+  schemas:
+    CommandReturnMessage:
+      $ref: https://smart-data-models.github.io/dataModel.AutonomousMobileRobot/CommandReturnMessage/model.yaml#/CommandReturnMessage

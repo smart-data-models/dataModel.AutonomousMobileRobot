@@ -30,7 +30,7 @@ StopCommandReturnMessage:
             type: Property
       description: Unique identifier of the entity
       x-ngsi:
-        type: Property
+        type: Relationship
     receivedStopCommand:
       description: The stop command which the robot received.
       enum:
@@ -45,7 +45,7 @@ StopCommandReturnMessage:
       x-ngsi:
         type: Property
     resultsOfStopCommand:
-      description: 'Enum:''ack, error''. The result of the robot received the stop command'
+      description: Enum:'ack, error'. The result of the robot received the stop command
       enum:
         - ack
         - error
@@ -68,9 +68,9 @@ StopCommandReturnMessage:
     - result
     - type
   type: object
-  x-derived-from: ""
-  x-disclaimer: 'Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program'
+  x-derived-from: ''
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.AutonomousMobileRobot/blob/master/StopCommandReturnMessage/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/datamodel.AutonomousMobileRobot/StopCommandReturnMessage/schema.json
-  x-model-tags: ""
+  x-model-tags: ''
   x-version: 0.0.2
